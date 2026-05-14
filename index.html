@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Giáo trình Microsoft Excel toàn diện gồm 20 chương - Từ cơ bản đến nâng cao. Học VBA, Power Query, Pivot Table, kết nối Server, Mail và nhiều hơn nữa.">
+    <meta name="keywords" content="Microsoft Excel, giáo trình, tutorial, VBA, Power Query, Pivot Table, học Excel">
+    <title>Giáo Trình Microsoft Excel | 20 Chương Từ Cơ Bản Đến Nâng Cao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-particles" id="loginParticles"></div>
+        <div class="login-card">
+            <div class="login-logo">
+                <span class="login-logo-icon">📊</span>
+                <h2>MS Excel</h2>
+                <p class="login-subtitle">Giáo Trình 20 Chương</p>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="login-field">
+                    <label for="loginUser">Tài khoản</label>
+                    <div class="login-input-wrap">
+                        <span class="login-input-icon">👤</span>
+                        <input type="text" id="loginUser" placeholder="Nhập tài khoản..." autocomplete="username" required>
+                    </div>
+                </div>
+                <div class="login-field">
+                    <label for="loginPass">Mật khẩu</label>
+                    <div class="login-input-wrap">
+                        <span class="login-input-icon">🔒</span>
+                        <input type="password" id="loginPass" placeholder="Nhập mật khẩu..." autocomplete="current-password" required>
+                    </div>
+                </div>
+                <div class="login-error" id="loginError"></div>
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="login-btn-text">Đăng nhập</span>
+                    <span class="login-btn-loader" id="loginLoader"></span>
+                </button>
+            </form>
+            <div class="login-footer">
+                <span>🔐 Nội dung chỉ dành cho học viên</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <div class="logo-text">
+                    <h1>MS Excel</h1>
+                    <span class="logo-subtitle">Giáo Trình 20 Chương</span>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-search">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Tìm kiếm chương..." autocomplete="off">
+                <button class="search-clear" id="searchClear" title="Xóa tìm kiếm">✕</button>
+            </div>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav">
+            <!-- Chapters will be rendered here by JS -->
+        </nav>
+        <div class="sidebar-footer">
+            <div class="progress-info">
+                <span class="progress-label">Tiến độ học</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0/20 chương</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" title="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="topbar-title" id="topbarTitle">Giáo Trình Microsoft Excel</div>
+            <div class="topbar-actions">
+                <button class="btn-icon" id="btnMarkComplete" title="Đánh dấu đã học xong chương này">
+                    ✅
+                </button>
+                <button class="btn-icon btn-logout" id="btnLogout" title="Đăng xuất">
+                    🚪
+                </button>
+            </div>
+        </header>
+
+        <!-- Welcome / Chapter content -->
+        <div class="content-area" id="contentArea">
+            <!-- Welcome screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-hero">
+                    <div class="welcome-icon">📊</div>
+                    <h2>Chào mừng đến với Giáo Trình Microsoft Excel</h2>
+                    <p>20 chương học từ cơ bản đến nâng cao, bao gồm VBA, Power Query, Pivot Table, kết nối Server & Email</p>
+                </div>
+                <div class="welcome-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">20</span>
+                        <span class="stat-label">Chương học</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Câu Quiz</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Bổ sung thêm</span>
+                    </div>
+                </div>
+                <div class="welcome-chapters" id="welcomeChapters">
+                    <!-- Chapter cards rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Chapter view (hidden by default) -->
+            <div class="chapter-view" id="chapterView" style="display:none;">
+                <div class="chapter-header">
+                    <div class="chapter-badge" id="chapterBadge">Chương 1</div>
+                    <h2 class="chapter-title" id="chapterTitle"></h2>
+                </div>
+
+                <!-- Theory Section -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h3><span class="section-icon">📖</span> Lý Thuyết</h3>
+                        <button class="btn-add" id="btnAddTheory">
+                            <span>➕</span> Thêm lý thuyết
+                        </button>
+                    </div>
+                    <div class="cards-grid" id="theoryCards">
+                        <!-- Theory cards rendered by JS -->
+                    </div>
+                </section>
+
+                <!-- Exercises Section -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h3><span class="section-icon">📝</span> Bài Tập</h3>
+                        <button class="btn-add" id="btnAddExercise">
+                            <span>➕</span> Thêm bài tập
+                        </button>
+                    </div>
+                    <div class="cards-grid" id="exerciseCards">
+                        <!-- Exercise cards rendered by JS -->
+                    </div>
+                </section>
+
+                <!-- Quiz Section -->
+                <section class="content-section" id="quizSection">
+                    <div class="section-header">
+                        <h3><span class="section-icon">🧠</span> Trắc Nghiệm</h3>
+                        <button class="btn-reset-quiz" id="btnResetQuiz" title="Làm lại quiz">
+                            🔄 Làm lại
+                        </button>
+                    </div>
+                    <div class="quiz-container" id="quizContainer">
+                        <!-- Quiz rendered by JS -->
+                    </div>
+                    <div class="quiz-result" id="quizResult" style="display:none;">
+                        <div class="quiz-result-icon" id="quizResultIcon"></div>
+                        <div class="quiz-result-score" id="quizResultScore"></div>
+                        <div class="quiz-result-text" id="quizResultText"></div>
+                    </div>
+                </section>
+
+                <!-- Chapter Navigation -->
+                <div class="chapter-nav">
+                    <button class="chapter-nav-btn" id="btnPrevChapter" title="Chương trước">
+                        ← Chương trước
+                    </button>
+                    <button class="chapter-nav-btn" id="btnNextChapter" title="Chương sau">
+                        Chương sau →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for adding content -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm nội dung</h3>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <form class="modal-form" id="modalForm">
+                <div class="form-group">
+                    <label for="inputTitle">Tiêu đề <span class="required">*</span></label>
+                    <input type="text" id="inputTitle" placeholder="Nhập tiêu đề..." required>
+                </div>
+                <div class="form-group">
+                    <label for="inputContent">Nội dung <span class="required">*</span></label>
+                    <textarea id="inputContent" rows="6" placeholder="Nhập nội dung chi tiết..." required></textarea>
+                </div>
+                <div class="form-group" id="exerciseTypeGroup" style="display:none;">
+                    <label for="inputType">Loại bài tập</label>
+                    <select id="inputType">
+                        <option value="practice">🛠️ Thực hành</option>
+                        <option value="quiz">☑️ Trắc nghiệm</option>
+                        <option value="real">💰 Thực tế</option>
+                        <option value="exercise">📍 Bài tập</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="modalCancel">Hủy</button>
+                    <button type="submit" class="btn-primary">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div class="lightbox-overlay" id="lightboxOverlay">
+        <button class="lightbox-close" id="lightboxClose">✕</button>
+        <img id="lightboxImg" src="" alt="Zoom">
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Load chapter data -->
+    <script src="chapters/ch1.js"></script>
+    <script src="chapters/ch2.js"></script>
+    <script src="chapters/ch3.js"></script>
+    <script src="chapters/ch4.js"></script>
+    <script src="chapters/ch5.js"></script>
+    <script src="chapters/ch6.js"></script>
+    <script src="chapters/ch7.js"></script>
+    <script src="chapters/ch8.js"></script>
+    <script src="chapters/ch9.js"></script>
+    <script src="chapters/ch10.js"></script>
+    <script src="chapters/ch11.js"></script>
+    <script src="chapters/ch12.js"></script>
+    <script src="chapters/ch13.js"></script>
+    <script src="chapters/ch14.js"></script>
+    <script src="chapters/ch15.js"></script>
+    <script src="chapters/ch16.js"></script>
+    <script src="chapters/ch17.js"></script>
+    <script src="chapters/ch18.js"></script>
+    <script src="chapters/ch19.js"></script>
+    <script src="chapters/ch20.js"></script>
+
+    <!-- App logic -->
+    <script src="editor.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
