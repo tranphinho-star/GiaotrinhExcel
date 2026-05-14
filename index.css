@@ -1,4 +1,4 @@
-/* ===== CSS Design System - GiÃ¡o TrÃ¬nh MS Excel ===== */
+﻿/* ===== CSS Design System - GiÃ¡o TrÃ¬nh MS Excel ===== */
 
 /* --- CSS Variables --- */
 :root {
@@ -980,7 +980,7 @@ body {
 }
 
 .card-content ul li::before {
-    content: 'â–¸';
+    content: '▸';
     position: absolute;
     left: 0;
     color: var(--accent-primary);
@@ -1071,7 +1071,7 @@ body {
 }
 
 .card-content .tip::before {
-    content: 'ðŸ’¡ ';
+    content: '💡 ';
 }
 
 .card-content .warning {
@@ -1084,7 +1084,7 @@ body {
 }
 
 .card-content .warning::before {
-    content: 'âš ï¸ ';
+    content: '⚠️ ';
 }
 
 .card-content .highlight {
